@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<title>Rizzo PII</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">🦔</span>
+      <div>
+        <h1>Rizzo PII</h1>
+        <p class="subtitle">Anonimizzatore locale</p>
+      </div>
+    </div>
+    <span id="statusDot" class="status-dot" title="Stato server locale"></span>
+  </header>
+
+  <main>
+    <div id="offlineNotice" class="notice hidden">
+      Server locale non raggiungibile su <code id="serverAddr">127.0.0.1:5005</code>.
+      Apri l'app <strong>Rizzo PII</strong> sul tuo computer e riprova.
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="text">Testo</button>
+      <button class="tab-btn" data-tab="file">PDF</button>
+    </div>
+
+    <section id="tab-text" class="tab-panel active">
+      <textarea id="inputText" placeholder="Incolla qui il testo da anonimizzare..."></textarea>
+    </section>
+
+    <section id="tab-file" class="tab-panel">
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="inputFile" accept="application/pdf" hidden />
+        <span id="fileLabel">Trascina un PDF qui o clicca per scegliere il file</span>
+      </label>
+    </section>
+
+    <button id="analyzeBtn" class="primary-btn">
+      <span id="analyzeBtnText">Anonimizza</span>
+    </button>
+
+    <div id="errorBox" class="error-box hidden"></div>
+
+    <div id="resultBox" class="result-box hidden">
+      <div class="result-stats" id="resultStats"></div>
+
+      <div class="result-header">
+        <span>Testo anonimizzato</span>
+        <button id="copyBtn" class="copy-btn">Copia testo anonimizzato</button>
+      </div>
+      <textarea id="outputText" readonly></textarea>
+
+      <details id="mappingDetails" class="mapping-details">
+        <summary>Vedi la mappa di riconversione (rimane solo su questo computer)</summary>
+        <div id="mappingList" class="mapping-list"></div>
+      </details>
+    </div>
+  </main>
+
+  <footer>
+    <label class="advanced-toggle">
+      <input type="checkbox" id="showAdvanced" />
+      Impostazioni server
+    </label>
+    <div id="advancedPanel" class="advanced-panel hidden">
+      <input id="serverHost" type="text" value="127.0.0.1" />
+      <span>:</span>
+      <input id="serverPort" type="text" value="5000" />
+      <button id="saveServerBtn">Salva</button>
+    </div>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

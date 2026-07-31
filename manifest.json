@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Rizzo PII - Anonimizzatore",
+  "version": "1.0.0",
+  "description": "Anonimizza testi e PDF in locale prima di incollarli in ChatGPT/Claude/Gemini, usando il motore rizzo-pii che gira sul tuo computer.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Rizzo PII - Anonimizzatore"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "clipboardWrite"],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ]
+}
